@@ -36,11 +36,20 @@
               @error="handleMediaError"
             />
             <iframe
-              v-else-if="activeMedia(project)?.kind === 'video'"
+              v-else-if="activeMedia(project)?.kind === 'video' && isEmbed(activeMedia(project)!.path)"
               :src="getEmbedUrl(activeMedia(project)!.path)"
               class="w-full h-full"
               allowfullscreen
               frameborder="0"
+            />
+            <video
+              v-else-if="activeMedia(project)?.kind === 'video'"
+              :key="activeMedia(project)!.path"
+              :src="videoSrc(activeMedia(project)!.path)"
+              class="w-full h-full object-cover"
+              controls
+              playsinline
+              preload="metadata"
             />
             <div
               v-else
@@ -194,11 +203,20 @@
                 @error="handleMediaError"
               />
               <iframe
-                v-else-if="activeMedia(detailsProject)?.kind === 'video'"
+                v-else-if="activeMedia(detailsProject)?.kind === 'video' && isEmbed(activeMedia(detailsProject)!.path)"
                 :src="getEmbedUrl(activeMedia(detailsProject)!.path)"
                 class="block mx-auto aspect-[9/16] h-[70vh] max-w-full bg-black"
                 allowfullscreen
                 frameborder="0"
+              />
+              <video
+                v-else-if="activeMedia(detailsProject)?.kind === 'video'"
+                :key="activeMedia(detailsProject)!.path"
+                :src="videoSrc(activeMedia(detailsProject)!.path)"
+                class="block mx-auto aspect-[9/16] h-[70vh] max-w-full bg-black"
+                controls
+                playsinline
+                preload="metadata"
               />
             </div>
 
@@ -384,6 +402,16 @@ const prev = (p: Project) => {
   const len = gallery(p).length
   if (!len) return
   currentIndex.value[p.id] = ((currentIndex.value[p.id] || 0) - 1 + len) % len
+}
+
+function isEmbed(url: string | null): boolean {
+  return !!url && /youtube\.com|youtu\.be|vimeo\.com/.test(url)
+}
+
+// '#t=0.1' makes browsers (esp. iOS Safari) show the first frame as a poster without playing.
+function videoSrc(path: string): string {
+  const url = mediaUrl(path)
+  return url.includes('#') ? url : `${url}#t=0.1`
 }
 
 function getEmbedUrl(url: string | null): string {

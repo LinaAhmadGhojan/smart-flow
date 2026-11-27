@@ -8,7 +8,7 @@
     "src": "logo.svg"
   },
   "node_modules/@vueup/vue-quill/node_modules/quill/quill.js": {
-    "file": "assets/quill--UFPeROm.js",
+    "file": "assets/quill-DN3S6Zk3.js",
     "name": "quill",
     "src": "node_modules/@vueup/vue-quill/node_modules/quill/quill.js",
     "isDynamicEntry": true,
@@ -17,7 +17,7 @@
     ]
   },
   "node_modules/canvg/lib/index.es.js": {
-    "file": "assets/index.es-DT9-mU_z.js",
+    "file": "assets/index.es-D4v6KoA7.js",
     "name": "index.es",
     "src": "node_modules/canvg/lib/index.es.js",
     "isDynamicEntry": true,
@@ -43,7 +43,7 @@
     "isEntry": true
   },
   "resources/js/main.ts": {
-    "file": "assets/main-DeJfIWGC.js",
+    "file": "assets/main-BorPUD13.js",
     "name": "main",
     "src": "resources/js/main.ts",
     "isEntry": true,
@@ -65,7 +65,7 @@
     ]
   },
   "resources/js/views/AllOffersPage.vue": {
-    "file": "assets/AllOffersPage-o9ZINg5n.js",
+    "file": "assets/AllOffersPage-DVXtYE1G.js",
     "name": "AllOffersPage",
     "src": "resources/js/views/AllOffersPage.vue",
     "isDynamicEntry": true,
@@ -74,7 +74,7 @@
     ]
   },
   "resources/js/views/GateMachineStudyPage.vue": {
-    "file": "assets/GateMachineStudyPage-BBLATTca.js",
+    "file": "assets/GateMachineStudyPage-Cku88ryB.js",
     "name": "GateMachineStudyPage",
     "src": "resources/js/views/GateMachineStudyPage.vue",
     "isDynamicEntry": true,
@@ -86,7 +86,7 @@
     ]
   },
   "resources/js/views/ProjectStudyPage.vue": {
-    "file": "assets/ProjectStudyPage-YZlxuIOS.js",
+    "file": "assets/ProjectStudyPage-DCncWztU.js",
     "name": "ProjectStudyPage",
     "src": "resources/js/views/ProjectStudyPage.vue",
     "isDynamicEntry": true,

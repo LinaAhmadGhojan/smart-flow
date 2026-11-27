@@ -24,7 +24,10 @@
           class="group bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-xl transition-shadow"
           :class="project.is_featured ? 'ring-2 ring-blue-500' : ''"
         >
-          <div class="relative aspect-[16/10] bg-gray-100 overflow-hidden">
+          <div
+            class="relative overflow-hidden"
+            :class="activeMedia(project)?.kind === 'video' ? 'aspect-[9/16] bg-black' : 'aspect-[16/10] bg-gray-100'"
+          >
             <img
               v-if="activeMedia(project)?.kind === 'image'"
               :src="mediaUrl(activeMedia(project)!.path)"
@@ -178,7 +181,11 @@
           </div>
 
           <div class="p-5 space-y-5">
-            <div v-if="gallery(detailsProject).length" class="rounded-xl overflow-hidden bg-gray-100">
+            <div
+              v-if="gallery(detailsProject).length"
+              class="rounded-xl overflow-hidden"
+              :class="activeMedia(detailsProject)?.kind === 'video' ? 'bg-black' : 'bg-gray-100'"
+            >
               <img
                 v-if="activeMedia(detailsProject)?.kind === 'image'"
                 :src="mediaUrl(activeMedia(detailsProject)!.path)"
@@ -189,7 +196,7 @@
               <iframe
                 v-else-if="activeMedia(detailsProject)?.kind === 'video'"
                 :src="getEmbedUrl(activeMedia(detailsProject)!.path)"
-                class="w-full aspect-video"
+                class="block mx-auto aspect-[9/16] h-[70vh] max-w-full bg-black"
                 allowfullscreen
                 frameborder="0"
               />
